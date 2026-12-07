@@ -6,7 +6,7 @@ ALL_TARGETS := $(shell grep -E -o ^[0-9A-Za-z_-]+: $(MAKEFILE_LIST) | sed 's/://
 .PHONY: $(ALL_TARGETS)
 .DEFAULT_GOAL := help
 
-all: check_for_updates format lint build dive trivy test ## Check for updates, format, lint, build, scan image, and test
+all: check_for_updates format lint build dive trivy composer_licenses test ## Check for updates, format, lint, build, scan image, check licenses, and test
 
 actionlint: ## Lint GitHub Actions workflow files
 	@echo -e "\033[36m$@\033[0m"
@@ -38,6 +38,10 @@ check_for_updates: check_for_action_updates check_for_image_updates check_for_li
 
 check_local_image:
 	@./tools/check_local_image.sh ghcr.io/shakiyam/phpcs
+
+composer_licenses: ## Check licenses of Composer dependencies
+	@echo -e "\033[36m$@\033[0m"
+	@./tools/composer_licenses.sh --allow-only="BSD-3-Clause"
 
 dive: build ## Analyze Docker image layers
 	@echo -e "\033[36m$@\033[0m"
