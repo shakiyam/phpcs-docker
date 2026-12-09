@@ -1,6 +1,0 @@
-# TODO: Remove this file to restore dive's default thresholds once base image includes busybox >= 1.37.0-r32, libxml2 >= 2.13.9-r3, and openssl >= 3.5.10-r0 (CVE-2026-86144, CVE-2026-107494, CVE-2026-124709, CVE-2026-140044)
-# Temporarily raises highestUserWastedPercent from the default 0.1 to 0.25 because the apk upgrade wastes ~12 MB (~25 MB in total)
-rules:
-  lowestEfficiency: 0.9
-  highestWastedBytes: disabled
-  highestUserWastedPercent: 0.25
