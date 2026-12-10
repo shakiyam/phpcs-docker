@@ -6,7 +6,7 @@ ALL_TARGETS := $(shell grep -E -o ^[0-9A-Za-z_-]+: $(MAKEFILE_LIST) | sed 's/://
 .PHONY: $(ALL_TARGETS)
 .DEFAULT_GOAL := help
 
-all: check_for_updates format lint build dive trivy composer_licenses test ## Check for updates, format, lint, build, scan image, check licenses, and test
+all: check_for_updates format lint build trivy composer_licenses test ## Check for updates, format, lint, build, scan image, check licenses, and test
 
 actionlint: ## Lint GitHub Actions workflow files
 	@echo -e "\033[36m$@\033[0m"
@@ -42,10 +42,6 @@ check_local_image:
 composer_licenses: ## Check licenses of Composer dependencies
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/composer_licenses.sh --allow-only="BSD-3-Clause"
-
-dive: build ## Analyze Docker image layers
-	@echo -e "\033[36m$@\033[0m"
-	@./tools/dive.sh --ci ghcr.io/shakiyam/phpcs:latest | awk '/Inefficient Files:/{skip=1} /Results:/{skip=0} !skip'
 
 # --space-redirects=false writes redirects like shfmt does (>/dev/null); dockerfmt 1.0 adds a space by default
 dockerfmt: ## Format Dockerfile
